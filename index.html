@@ -4,12 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>शुभ विवाह निमंत्रण — चिरंजीवी रवि शंकर शर्मा संग आयुष्मती अनुष्का शर्मा</title>
-  <!-- Google Fonts: Noto Serif Devanagari & Rozha One -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
   <style>
-    /* ==================== 1. DESIGN TOKENS & BASE ==================== */
     :root {
       --maroon-deep: #3d0811;
       --maroon-mid: #590d1a;
@@ -30,6 +28,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    input, select, textarea {
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: manipulation;
+    }
+
     html {
       font-size: 16px;
     }
@@ -47,14 +51,6 @@
       color: var(--text-dark);
       background: radial-gradient(circle at 50% 45%, #5c0c19 0%, #3a0710 65%, #220308 100%);
       user-select: none;
-      -webkit-user-select: none;
-    }
-
-    /* Fix Mobile Input & Select Typing on iOS/Android */
-    input, select, textarea {
-      user-select: text;
-      -webkit-user-select: text;
-      pointer-events: auto;
     }
 
     .font-rozha {
@@ -88,20 +84,24 @@
       transform: scale(0.97);
     }
 
-    /* ==================== 2. MULTI-FLOWER FALLING PETALS CANVAS ==================== */
+    /* Multi-Flower Falling Petals Canvas */
     #flower-canvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
       z-index: 40;
     }
 
-    /* ==================== 3. INITIAL ROYAL VELVET CURTAIN OVERLAY ==================== */
+    /* ==================== INITIAL ROYAL VELVET CURTAIN ==================== */
     #curtain-overlay {
       position: fixed;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 9999;
       display: flex;
       align-items: center;
@@ -300,7 +300,7 @@
       50% { transform: scale(1.1) rotate(2deg); opacity: 1; }
     }
 
-    /* ==================== 4. MAIN INTERACTIVE STAGE ==================== */
+    /* ==================== MAIN INTERACTIVE STAGE ==================== */
     #app-container {
       position: relative;
       z-index: 10;
@@ -314,6 +314,7 @@
       padding: 10px 10px 12px;
     }
 
+    /* Top Bar */
     .top-bar {
       display: flex;
       align-items: center;
@@ -336,7 +337,6 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      white-space: nowrap;
     }
 
     .header-couple {
@@ -360,6 +360,7 @@
       font-weight: 800;
     }
 
+    /* Card Stage Wrapper */
     .stage-wrapper {
       position: relative;
       flex: 1;
@@ -369,6 +370,7 @@
       overflow: hidden;
     }
 
+    /* Main Luxury Card Surface (Matches Screenshot Royal Ivory Card) */
     .royal-card {
       width: 100%;
       height: 100%;
@@ -382,7 +384,7 @@
       overflow: hidden;
     }
 
-    /* Subtle Rotating Golden Mandala Watermark in Bottom-Right Corner */
+    /* Subtle Rotating Golden Mandala Watermark in Bottom-Right of Card (as in Screenshot 2) */
     .card-bg-mandala {
       position: absolute;
       right: -68px;
@@ -405,11 +407,13 @@
     .cc-tl { top: 10px; left: 12px; }
     .cc-tr { top: 10px; right: 12px; }
 
-    /* ==================== 5. FIXED PER-SLIDE VELVET CURTAIN ==================== */
-    /* Always overflow: hidden & pointer-events: none, NO visibility: hidden toggling */
+    /* Every-Page Smooth 2-State Royal Velvet Curtain Sweep (1.15s close -> hold -> 1.45s open) */
     #stage-curtain {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 30;
       pointer-events: none;
       overflow: hidden;
@@ -425,33 +429,32 @@
         repeating-linear-gradient(90deg, rgba(20, 2, 5, 0.52) 0px, rgba(122, 14, 29, 0.16) 14px, rgba(44, 6, 12, 0.58) 28px),
         linear-gradient(180deg, #4d0812 0%, #7a0e1d 50%, #2c060c 100%);
       will-change: transform;
+      transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Base Open State (1.45s smooth opening glide) */
     .sweep-left {
       left: 0;
       border-right: 3px solid var(--gold);
-      transform: translateX(-105%);
-      transition: transform 1.45s cubic-bezier(0.22, 0.85, 0.28, 1);
+      transform: translate3d(-105%, 0, 0);
     }
 
     .sweep-right {
       right: 0;
       border-left: 3px solid var(--gold);
-      transform: translateX(105%);
-      transition: transform 1.45s cubic-bezier(0.22, 0.85, 0.28, 1);
+      transform: translate3d(105%, 0, 0);
     }
 
-    /* Closed State (1.15s smooth closing glide) */
-    #stage-curtain.closed .sweep-left,
-    #stage-curtain.closed .sweep-right {
-      transform: translateX(0%);
-      transition: transform 1.15s cubic-bezier(0.45, 0.05, 0.25, 1);
+    #stage-curtain.sweeping .sweep-half {
+      transition: transform 1.15s cubic-bezier(0.45, 0, 0.55, 1);
+      transform: translate3d(0%, 0, 0);
     }
 
     .sweep-badge {
       position: absolute;
-      inset: 0;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
       z-index: 32;
       display: flex;
       align-items: center;
@@ -461,7 +464,7 @@
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    #stage-curtain.show-badge .sweep-badge {
+    #stage-curtain.sweeping.show-badge .sweep-badge {
       opacity: 1;
       transform: scale(1);
     }
@@ -506,6 +509,7 @@
 
     .slide.active {
       display: flex;
+      animation: cardFadeIn 0.6s ease;
     }
 
     .slide-inner {
@@ -516,7 +520,12 @@
       align-items: center;
     }
 
-    /* Maroon Pill Badges */
+    @keyframes cardFadeIn {
+      from { opacity: 0.2; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Maroon Pill Badges (Exact Match to Screenshots) */
     .maroon-pill {
       display: inline-block;
       background: var(--maroon-mid);
@@ -673,7 +682,7 @@
       color: var(--text-dark);
     }
 
-    /* Ritual Oval Medallions */
+    /* Ritual Oval / Circular Medallion (Exact Match to Screenshots 3 & 4) */
     .ritual-medallion {
       width: 122px;
       height: 108px;
@@ -765,7 +774,7 @@
       font-size: 0.84rem;
     }
 
-    /* Slide 9 Family & Preetibhoj RSVP */
+    /* Slide 9 Family & Preetibhoj RSVP (Exact Match to Screenshot 5) */
     .family-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -778,7 +787,7 @@
       background: rgba(255, 253, 247, 0.94);
       border: 1.2px solid rgba(212, 175, 55, 0.72);
       border-radius: 14px;
-      padding: 10px;
+      padding: 10px 10px;
       font-size: 0.9rem;
       line-height: 1.45;
     }
@@ -872,23 +881,6 @@
       width: 100%;
     }
 
-    /* Inline RSVP Validation Box (Replaces alert()) */
-    .rsvp-error-box {
-      display: none;
-      margin-top: 8px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background: #fee2e2;
-      border: 1px solid #dc2626;
-      color: #991b1b;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-align: center;
-    }
-    .rsvp-error-box.show {
-      display: block;
-    }
-
     .wa-btns {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -914,7 +906,7 @@
     .wa-green { background: #1e7d43; }
     .wa-maroon { background: #590d1a; border: 1px solid rgba(212, 175, 55, 0.65); }
 
-    /* Bottom Diya Bar on Slide 1 */
+    /* Bottom Diya Bar inside Card (Only shown on Slide 1, matching Screenshot 2) */
     .slide1-footer-diyas {
       width: 100%;
       border-top: 1px solid rgba(212, 175, 55, 0.45);
@@ -933,7 +925,7 @@
       animation: flicker 1.6s ease-in-out infinite;
     }
 
-    /* ==================== 6. BOTTOM NAVIGATION ==================== */
+    /* Bottom Navigation */
     .bottom-nav {
       flex-shrink: 0;
       z-index: 20;
@@ -1016,7 +1008,7 @@
 </head>
 <body>
 
-  <!-- बाहरी MP3 ऑडियो सपोर्ट (music.mp3 को इसी रूट फ़ोल्डर में रखें) -->
+  <!-- बाहरी MP3 ऑडियो सपोर्ट (music.mp3 को इसी फ़ोल्डर में रखें) -->
   <audio id="bg-mp3" src="./music.mp3" loop preload="auto" playsinline></audio>
 
   <!-- Multi-Flower Falling Petals Canvas -->
@@ -1061,7 +1053,7 @@
           </g>
         </svg>
 
-        <!-- Detailed Multi-Color Shaded Lord Ganesha with Twin Swastik Mangal Kalash (Local Defs *1) -->
+        <!-- Detailed Multi-Color Shaded Lord Ganesha with Twin Swastik Mangal Kalash -->
         <svg class="ganesha-hero-svg" viewBox="0 0 240 150" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <radialGradient id="ganeshaSkin1" cx="42%" cy="35%" r="65%">
@@ -1240,7 +1232,7 @@
           </g>
         </svg>
 
-        <!-- Top Marigold & Rose Toran Garland -->
+        <!-- Top Marigold Toran Garland -->
         <svg class="toran-header" viewBox="0 0 420 26" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M0 3 Q52 22 105 3 Q157 22 210 3 Q262 22 315 3 Q367 22 420 3" fill="none" stroke="#d4af37" stroke-width="1.8"/>
           <circle cx="52" cy="13" r="5" fill="#f59e0b"/>
@@ -1391,15 +1383,15 @@
               अतः आपसे विनम्र निवेदन है कि इस मंगल बेला में आप / <b>सपरिवार</b> पधारकर वर-वधू को अपना शुभाशीर्वाद प्रदान करें एवं हमें आतिथ्य सत्कार का सुअवसर दें।
             </p>
 
-            <!-- Golden Diya Footer on Slide 1 -->
+            <!-- Golden Diya Footer on Slide 1 (matching Screenshot 2) -->
             <div class="slide1-footer-diyas">
-              <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                 <path class="flame-anim" d="M16 4 C13 9, 13 13, 16 16 C19 13, 19 9, 16 4 Z" fill="#f59e0b"/>
                 <path d="M7 18 Q16 22 25 18 C23 23, 20 25, 16 25 C12 25, 9 23, 7 18 Z" fill="#b45309"/>
                 <rect x="11" y="25" width="10" height="2.2" rx="1" fill="#92400e"/>
               </svg>
               <span>अगला पृष्ठ देखने के लिए स्वाइप करें →</span>
-              <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                 <path class="flame-anim" d="M16 4 C13 9, 13 13, 16 16 C19 13, 19 9, 16 4 Z" fill="#f59e0b"/>
                 <path d="M7 18 Q16 22 25 18 C23 23, 20 25, 16 25 C12 25, 9 23, 7 18 Z" fill="#b45309"/>
                 <rect x="11" y="25" width="10" height="2.2" rx="1" fill="#92400e"/>
@@ -1413,25 +1405,28 @@
           <div class="slide-inner">
             <div class="maroon-pill">❖ पावन परिणय सूत्र ❖</div>
 
-            <div class="ornate-box">
+            <div class="ornate-box" style="padding: 13px 15px; margin-bottom: 10px;">
               <div class="person-title">वर (चि.)</div>
-              <div class="font-rozha person-name">चिरंजीवी रवि शंकर शर्मा</div>
-              <div class="parent-details">
-                सुपुत्र: <b>श्रीमती प्रभावती देवी</b> एवं <b>श्री बबन शर्मा</b><br/>
-                पता: क्वार्टर नं. K-Type 106/786, झांझरा कॉलोनी, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
+              <div class="font-rozha person-name" style="font-size: 1.62rem; margin: 2px 0 5px;">चिरंजीवी रवि शंकर शर्मा</div>
+              <div class="parent-details" style="font-size: 0.92rem; line-height: 1.62;">
+                (पौत्र: स्वर्गीय श्री राम रतन शर्मा एवं स्वर्गीय श्रीमती लखझारो देवी)<br/>
+                (सुपुत्र: श्री बबन शर्मा एवं श्रीमती राजकुमारी शर्मा)<br/>
+                <b>निवासी:</b> झांझरा कॉलोनी, सेक्टर-2, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान (पश्चिम बंगाल) - 713385
               </div>
             </div>
 
-            <div style="margin: 2px 0 12px;">
-              <span class="sang-emblem" style="padding: 5px 18px; font-size: 0.96rem;">संग</span>
+            <div style="margin: 2px 0 10px;">
+              <span class="sang-emblem" style="padding: 5px 18px; font-size: 0.95rem;">परिणय सूत्र (संग)</span>
             </div>
 
-            <div class="ornate-box">
+            <div class="ornate-box" style="padding: 13px 15px; margin-bottom: 6px;">
               <div class="person-title">वधू (आयु.)</div>
-              <div class="font-rozha person-name">आयुष्मती अनुष्का शर्मा</div>
-              <div class="parent-details">
-                सुपुत्री: <b>श्रीमती रेखा देवी</b> एवं <b>श्री सत्येंद्र शर्मा</b><br/>
-                पता: बिंदटोली (दुर्गा मंदिर के पास), पोस्ट - आरा, जिला - भोजपुर (बिहार) - 802301
+              <div class="font-rozha person-name" style="font-size: 1.62rem; margin: 2px 0 5px;">आयुष्मती अनुष्का शर्मा</div>
+              <div class="parent-details" style="font-size: 0.92rem; line-height: 1.62;">
+                (पौत्री: स्वर्गीय श्री रामजी शर्मा एवं श्रीमती रामवती देवी)<br/>
+                (सुपुत्री: स्वर्गीय श्री रवि शर्मा (गुड्डू शर्मा) एवं श्रीमती अमृता देवी)<br/>
+                (अभिभावक: श्री सुदामा शर्मा)<br/>
+                <b>निवासी:</b> बिंदटोली (दुर्गा मंदिर के पास), पोस्ट - आरा, जिला - भोजपुर (बिहार) - 802301
               </div>
             </div>
           </div>
@@ -1470,11 +1465,11 @@
             <div class="date-maroon-pill">शुक्रवार, 16 अप्रैल 2027</div>
 
             <div class="venue-card">
-              <span class="venue-heading">📍 मांगलिक स्थल (निज निवास):</span>
-              क्वार्टर नं. K-Type 106/786, झांझरा कॉलोनी, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
+              <span class="venue-heading">📍 मांगलिक कार्यक्रम स्थल (निज निवास):</span>
+              K-Type Quarter No. 106/786, झांझरा कॉलोनी, सेक्टर-2, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
             </div>
 
-            <a class="btn-gold map-gold-btn" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener noreferrer">🗺️ निज निवास मैप देखें</a>
+            <a class="btn-gold map-gold-btn" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener">🗺️ निज निवास मैप देखें</a>
           </div>
         </div>
 
@@ -1510,11 +1505,11 @@
             <div class="date-maroon-pill">सोमवार, 19 अप्रैल 2027</div>
 
             <div class="venue-card">
-              <span class="venue-heading">📍 मांगलिक स्थल (निज निवास):</span>
-              क्वार्टर नं. K-Type 106/786, झांझरा कॉलोनी, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
+              <span class="venue-heading">📍 मांगलिक कार्यक्रम स्थल (निज निवास):</span>
+              K-Type Quarter No. 106/786, झांझरा कॉलोनी, सेक्टर-2, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
             </div>
 
-            <a class="btn-gold map-gold-btn" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener noreferrer">🗺️ निज निवास मैप देखें</a>
+            <a class="btn-gold map-gold-btn" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener">🗺️ निज निवास मैप देखें</a>
           </div>
         </div>
 
@@ -1549,15 +1544,14 @@
 
             <h2 class="font-rozha ritual-title" style="font-size: 1.44rem;">3. देव पूजी, घृतढारी, मेहंदी, नहछू,<br/>मड़वा भोज एवं बारात प्रस्थान</h2>
             <div class="date-maroon-pill">मंगलवार, 20 अप्रैल 2027</div>
-            <div class="ritual-time-note">बारात प्रस्थान समय: सायंकाल 6:00 बजे</div>
+            <div class="ritual-time-note">बारात प्रस्थान: मंगलवार, 20 अप्रैल 2027 को सायंकाल 7:00 बजे झांझरा कॉलोनी से आरा (बिहार) के लिए प्रस्थान करेगी।</div>
 
             <div class="venue-card">
               <span class="venue-heading">📍 प्रस्थान स्थल:</span>
-              निज निवास: क्वार्टर नं. K-Type 106/786, झांझरा कॉलोनी (बर्धमान) से<br/>
-              <b>गंतव्य स्थल:</b> बिंदटोली (दुर्गा मंदिर के पास), आरा, भोजपुर (बिहार)
+              झांझरा कॉलोनी दुर्गा पूजा कम्युनिटी हॉल, सेक्टर-2, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
             </div>
 
-            <a class="btn-gold map-gold-btn" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener noreferrer">🗺️ प्रस्थान स्थल मैप देखें</a>
+            <a class="btn-gold map-gold-btn" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener">🗺️ प्रस्थान स्थल मैप देखें</a>
           </div>
         </div>
 
@@ -1595,7 +1589,7 @@
               बिंदटोली (दुर्गा मंदिर के पास), पोस्ट - आरा, जिला - भोजपुर (बिहार) - 802301
             </div>
 
-            <a class="btn-gold map-gold-btn" href="https://maps.app.goo.gl/MG1LSnfuGehjuYh29" target="_blank" rel="noopener noreferrer">🗺️ आरा विवाह स्थल मैप देखें</a>
+            <a class="btn-gold map-gold-btn" href="https://maps.app.goo.gl/MG1LSnfuGehjuYh29" target="_blank" rel="noopener">🗺️ आरा विवाह स्थल मैप देखें</a>
           </div>
         </div>
 
@@ -1636,7 +1630,7 @@
               झांझरा कॉलोनी दुर्गा पूजा कम्युनिटी हॉल, सेक्टर-2, पोस्ट - झांझरा (बी.ओ.), थाना - लौदोहा, जिला - बर्धमान, पश्चिम बंगाल - 713385
             </div>
 
-            <a class="btn-gold map-gold-btn" href="https://maps.app.goo.gl/cNe1dioHe216RhgEA" target="_blank" rel="noopener noreferrer">🗺️ कम्युनिटी हॉल मैप देखें</a>
+            <a class="btn-gold map-gold-btn" href="https://maps.app.goo.gl/cNe1dioHe216RhgEA" target="_blank" rel="noopener">🗺️ कम्युनिटी हॉल मैप देखें</a>
           </div>
         </div>
 
@@ -1651,15 +1645,15 @@
                 <h4>1. प्रीतिभोज स्थल (24 अप्रैल)</h4>
                 <p>झांझरा कॉलोनी दुर्गा पूजा कम्युनिटी हॉल, सेक्टर-2, झांझरा, बर्धमान (WB)</p>
               </div>
-              <a class="btn-gold loc-go" href="https://maps.app.goo.gl/cNe1dioHe216RhgEA" target="_blank" rel="noopener noreferrer">मैप ↗</a>
+              <a class="btn-gold loc-go" href="https://maps.app.goo.gl/cNe1dioHe216RhgEA" target="_blank" rel="noopener">मैप ↗</a>
             </div>
 
             <div class="loc-card">
               <div class="loc-info">
-                <h4>2. मांगलिक कार्यक्रम एवं बारात प्रस्थान</h4>
-                <p>निज निवास: K-Type क्वार्टर नं. 106/786, झांझरा कॉलोनी, बर्धमान (WB)</p>
+                <h4>2. मांगलिक कार्यक्रम स्थल (निज निवास)</h4>
+                <p>K-Type Quarter No. 106/786, झांझरा कॉलोनी, सेक्टर-2, झांझरा, बर्धमान (WB) - 713385</p>
               </div>
-              <a class="btn-gold loc-go" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener noreferrer">मैप ↗</a>
+              <a class="btn-gold loc-go" href="https://goo.gl/maps/qEvhKJi4LZuzFRmF7" target="_blank" rel="noopener">मैप ↗</a>
             </div>
 
             <div class="loc-card">
@@ -1667,7 +1661,7 @@
                 <h4>3. शुभ विवाह स्थल (21 अप्रैल)</h4>
                 <p>बिंदटोली (दुर्गा मंदिर के पास), आरा, जिला - भोजपुर, बिहार - 802301</p>
               </div>
-              <a class="btn-gold loc-go" href="https://maps.app.goo.gl/MG1LSnfuGehjuYh29" target="_blank" rel="noopener noreferrer">मैप ↗</a>
+              <a class="btn-gold loc-go" href="https://maps.app.goo.gl/MG1LSnfuGehjuYh29" target="_blank" rel="noopener">मैप ↗</a>
             </div>
           </div>
         </div>
@@ -1726,11 +1720,6 @@
                 <input type="text" id="rsvp-msg" class="rsvp-input" placeholder="हार्दिक शुभकामनाएं एवं शुभाशीर्वाद!" />
               </div>
 
-              <!-- Inline Validation Box (No alert()) -->
-              <div id="rsvp-error-box" class="rsvp-error-box" role="alert">
-                कृपया अपना शुभ नाम दर्ज करें।
-              </div>
-
               <div class="wa-btns">
                 <button type="button" class="wa-btn wa-green" onclick="sendWhatsAppRSVP('917584875551')">💬 WhatsApp RSVP (7584875551)</button>
                 <button type="button" class="wa-btn wa-maroon" onclick="sendWhatsAppRSVP('918617554167')">💬 WhatsApp RSVP (8617554167)</button>
@@ -1765,8 +1754,6 @@
 
   <script>
     (function () {
-      'use strict';
-
       var currentSlide = 0;
       var totalSlides = 9;
       var isTransitioning = false;
@@ -1776,11 +1763,10 @@
       var audioCtx = null;
       var musicPlaying = false;
       var usingMp3 = false;
-      var mp3LoadError = false;
       var pausedByHiddenTab = false;
       var melodyTimer = null;
 
-      /* ================= 1. PAGINATION DOTS ================= */
+      /* Initialize Pagination Dots */
       var dotsWrap = document.getElementById('dots-wrap');
       if (dotsWrap) {
         for (var i = 0; i < totalSlides; i++) {
@@ -1793,16 +1779,7 @@
         }
       }
 
-      /* ================= 2. AUDIO ENGINE (./music.mp3 + SYNCHRONOUS SHEHNAI FALLBACK) ================= */
-      var bgMp3El = document.getElementById('bg-mp3');
-      if (bgMp3El) {
-        bgMp3El.addEventListener('error', function () {
-          mp3LoadError = true;
-          usingMp3 = false;
-          if (musicPlaying) startShehnaiFallback();
-        });
-      }
-
+      /* Gentle Traditional Shehnai Fallback (only runs if ./music.mp3 is unavailable) */
       function startShehnaiFallback() {
         try {
           if (!musicPlaying || usingMp3) return;
@@ -1883,6 +1860,15 @@
         } catch (e) {}
       }
 
+      /* Error fallback if music.mp3 fails to load */
+      var bgMp3El = document.getElementById('bg-mp3');
+      if (bgMp3El) {
+        bgMp3El.addEventListener('error', function () {
+          usingMp3 = false;
+          if (musicPlaying) startShehnaiFallback();
+        });
+      }
+
       function updateMusicButton() {
         var btn = document.getElementById('music-toggle');
         if (btn) {
@@ -1890,50 +1876,61 @@
         }
       }
 
+      /* Synchronously unlock Web Audio inside click gesture so mobile fallback never gets blocked */
+      function unlockAudioContextSync() {
+        try {
+          var AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtxClass) return;
+          if (!audioCtx) audioCtx = new AudioCtxClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+
       function startAuspiciousMusic() {
+        var bgMp3 = document.getElementById('bg-mp3');
         if (musicPlaying) return;
         musicPlaying = true;
         updateMusicButton();
+        unlockAudioContextSync();
 
-        /* If ./music.mp3 already errored (e.g. Preview without mp3), start Shehnai SYNCHRONOUSLY in click event */
-        if (mp3LoadError || !bgMp3El) {
-          usingMp3 = false;
-          startShehnaiFallback();
-          return;
-        }
-
-        try {
-          bgMp3El.volume = 0.8;
-          var p = bgMp3El.play();
-          if (p && typeof p.then === 'function') {
-            p.then(function () {
+        if (bgMp3) {
+          try {
+            bgMp3.volume = 0.8;
+            var p = bgMp3.play();
+            if (p && typeof p.then === 'function') {
+              p.then(function () {
+                usingMp3 = true;
+                if (melodyTimer) {
+                  clearTimeout(melodyTimer);
+                  melodyTimer = null;
+                }
+              }).catch(function () {
+                usingMp3 = false;
+                if (musicPlaying) startShehnaiFallback();
+              });
+            } else {
               usingMp3 = true;
-              if (melodyTimer) {
-                clearTimeout(melodyTimer);
-                melodyTimer = null;
-              }
-            }).catch(function () {
-              usingMp3 = false;
-              startShehnaiFallback();
-            });
-          } else {
-            usingMp3 = true;
+            }
+          } catch (e) {
+            usingMp3 = false;
+            if (musicPlaying) startShehnaiFallback();
           }
-        } catch (e) {
+        } else {
           usingMp3 = false;
           startShehnaiFallback();
         }
       }
 
       function stopMusic() {
+        var bgMp3 = document.getElementById('bg-mp3');
         musicPlaying = false;
         usingMp3 = false;
         if (melodyTimer) {
           clearTimeout(melodyTimer);
           melodyTimer = null;
         }
-        if (bgMp3El) {
-          try { bgMp3El.pause(); } catch (e) {}
+        if (bgMp3) {
+          try { bgMp3.pause(); } catch (e) {}
         }
         updateMusicButton();
       }
@@ -1945,11 +1942,12 @@
 
       /* Auto Pause/Resume on Tab Switch */
       document.addEventListener('visibilitychange', function () {
+        var bgMp3 = document.getElementById('bg-mp3');
         if (document.hidden) {
           if (musicPlaying) {
             pausedByHiddenTab = true;
-            if (bgMp3El && !bgMp3El.paused) {
-              try { bgMp3El.pause(); } catch (e) {}
+            if (bgMp3 && !bgMp3.paused) {
+              try { bgMp3.pause(); } catch (e) {}
             }
             if (melodyTimer) {
               clearTimeout(melodyTimer);
@@ -1959,8 +1957,8 @@
         } else if (pausedByHiddenTab) {
           pausedByHiddenTab = false;
           if (musicPlaying) {
-            if (usingMp3 && bgMp3El) {
-              try { bgMp3El.play().catch(function () {}); } catch (e) {}
+            if (usingMp3 && bgMp3) {
+              try { bgMp3.play().catch(function () {}); } catch (e) {}
             } else {
               startShehnaiFallback();
             }
@@ -1968,7 +1966,7 @@
         }
       });
 
-      /* ================= 3. INITIAL CURTAIN OPENING ================= */
+      /* Open Initial Velvet Curtains (2.2s smooth sweep) */
       function openCurtains() {
         if (curtainOpened) return;
         curtainOpened = true;
@@ -1992,7 +1990,7 @@
         });
       }
 
-      /* ================= 4. SLIDER & FIXED PER-SLIDE VELVET CURTAIN ================= */
+      /* Render Active Slide */
       function renderSlide(index) {
         var slides = document.querySelectorAll('.slide');
         var tabs = document.querySelectorAll('.tab-btn');
@@ -2026,7 +2024,7 @@
         }
       }
 
-      /* Smooth 2-State Curtain Transition: closed (1.15s) -> show-badge (420ms) -> remove both (1.45s open) */
+      /* Smooth 2-State Royal Velvet Curtain Sweep (1.15s close -> 0.36s hold -> 1.45s open) */
       function goToSlide(targetIndex) {
         if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentSlide || isTransitioning) return;
         isTransitioning = true;
@@ -2040,34 +2038,36 @@
           return;
         }
 
-        sc.classList.add('closed');
+        sc.classList.remove('show-badge');
+        sc.classList.add('sweeping');
 
+        /* Show emblem right as curtains meet, switch slide behind closed curtain */
         var t1 = setTimeout(function () {
           currentSlide = targetIndex;
           renderSlide(currentSlide);
           sc.classList.add('show-badge');
 
+          /* Hold briefly, then smoothly part curtains over 1.45s */
           var t2 = setTimeout(function () {
             sc.classList.remove('show-badge');
-            sc.classList.remove('closed');
+            sc.classList.remove('sweeping');
 
             var t3 = setTimeout(function () {
               isTransitioning = false;
-            }, 1500);
+            }, 1480);
             transitionTimers.push(t3);
-          }, 420);
+          }, 360);
           transitionTimers.push(t2);
         }, 1180);
         transitionTimers.push(t1);
 
-        /* 4000ms Safety Unlock Timer */
         var tSafety = setTimeout(function () {
           if (isTransitioning) {
             sc.classList.remove('show-badge');
-            sc.classList.remove('closed');
+            sc.classList.remove('sweeping');
             isTransitioning = false;
           }
-        }, 4000);
+        }, 3800);
         transitionTimers.push(tSafety);
       }
 
@@ -2079,23 +2079,27 @@
         goToSlide((currentSlide - 1 + totalSlides) % totalSlides);
       }
 
-      /* Smart Horizontal Touch Swipe Support (Ignores Vertical Scroll & Form Inputs/Buttons/Links) */
+      /* Smart Horizontal Touch Swipe Support (ignores form fields and buttons) */
       var touchStartX = 0;
       var touchStartY = 0;
-      var ignoreSwipe = false;
+      var swipeIgnored = false;
       var stage = document.getElementById('card-stage');
       if (stage) {
         stage.addEventListener('touchstart', function (e) {
           var target = e.target;
-          ignoreSwipe = !!(target && target.closest && target.closest('input, select, textarea, button, a'));
-          if (!ignoreSwipe && e.changedTouches && e.changedTouches[0]) {
+          var tag = target && target.tagName ? target.tagName.toUpperCase() : '';
+          swipeIgnored = (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A');
+          if (!swipeIgnored && e.changedTouches && e.changedTouches[0]) {
             touchStartX = e.changedTouches[0].clientX;
             touchStartY = e.changedTouches[0].clientY;
           }
         }, { passive: true });
 
         stage.addEventListener('touchend', function (e) {
-          if (ignoreSwipe) return;
+          if (swipeIgnored) {
+            swipeIgnored = false;
+            return;
+          }
           if (e.changedTouches && e.changedTouches[0]) {
             var dx = e.changedTouches[0].clientX - touchStartX;
             var dy = e.changedTouches[0].clientY - touchStartY;
@@ -2107,7 +2111,16 @@
         }, { passive: true });
       }
 
-      /* ================= 5. LIVE COUNTDOWN (21 APRIL 2027, 8:00 PM IST) ================= */
+      /* Desktop Left/Right Arrow Navigation (ignored while typing in form inputs) */
+      document.addEventListener('keydown', function (e) {
+        if (!curtainOpened) return;
+        var activeTag = document.activeElement && document.activeElement.tagName ? document.activeElement.tagName.toUpperCase() : '';
+        if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') nextSlide();
+        else if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      /* Live Countdown to April 21, 2027 (8:00 PM IST) */
       var weddingDate = new Date('2027-04-21T20:00:00+05:30').getTime();
       function pad2(n) {
         return n < 10 ? '0' + n : '' + n;
@@ -2132,32 +2145,18 @@
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      /* ================= 6. PREETIBHOJ WHATSAPP RSVP (NO ALERT) ================= */
-      var rsvpNameEl = document.getElementById('rsvp-name');
-      var rsvpErrEl = document.getElementById('rsvp-error-box');
-      if (rsvpNameEl && rsvpErrEl) {
-        rsvpNameEl.addEventListener('input', function () {
-          if (rsvpNameEl.value.trim()) {
-            rsvpErrEl.classList.remove('show');
-          }
-        });
-      }
-
+      /* Preetibhoj-Only WhatsApp RSVP */
       function sendWhatsAppRSVP(phone) {
         var nameInput = document.getElementById('rsvp-name');
-        var errBox = document.getElementById('rsvp-error-box');
         var name = nameInput ? nameInput.value.trim() : '';
-
         if (!name) {
-          if (errBox) errBox.classList.add('show');
+          alert('कृपया अपना शुभ नाम दर्ज करें।');
           if (nameInput) nameInput.focus();
           return;
         }
-        if (errBox) errBox.classList.remove('show');
-
         var guestsEl = document.getElementById('rsvp-guests');
         var msgEl = document.getElementById('rsvp-msg');
-        var guests = guestsEl ? guestsEl.value : '5+ सपरिवार';
+        var guests = guestsEl ? guestsEl.value : 'सपरिवार';
         var msg = msgEl ? msgEl.value.trim() : '';
 
         var text = '॥ श्री गणेशाय नमः ॥\n' +
@@ -2168,16 +2167,14 @@
         }
 
         var url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
-        window.open(url, '_blank', 'noopener,noreferrer');
+        window.open(url, '_blank');
       }
 
-      /* ================= 7. MULTI-FLOWER FALLING PETALS CANVAS ================= */
-      window.addEventListener('load', function () {
-        try {
-          var canvas = document.getElementById('flower-canvas');
-          var ctx = canvas ? canvas.getContext('2d') : null;
-          if (!canvas || !ctx) return;
-
+      /* Multi-Flower Shower Animation (Marigold, Rose/Lotus, Jasmine) */
+      try {
+        var canvas = document.getElementById('flower-canvas');
+        var ctx = canvas ? canvas.getContext('2d') : null;
+        if (canvas && ctx) {
           var flowers = [];
           function resizeCanvas() {
             canvas.width = window.innerWidth;
@@ -2243,8 +2240,8 @@
             requestAnimationFrame(animateFlowers);
           }
           animateFlowers();
-        } catch (e) {}
-      });
+        }
+      } catch (e) {}
 
       /* Expose handlers globally for inline onclick attributes */
       window.openCurtains = openCurtains;
